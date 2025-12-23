@@ -90,3 +90,4 @@ Thumbs.db
 
 # Keep model file (required for deployment)
 # !food_101_resnet50.pth
+food_101_resnet50.pth
