@@ -32,6 +32,32 @@ def _validate_top_k(raw: Any) -> int:
         k = len(CLASS_NAMES)
     return k
 
+# Download model from GitHub Releases if not present
+MODEL_PATH = 'food_101_resnet50.pth'
+MODEL_URL = 'https://github.com/nandhubabu/Food-Classification/releases/download/v1.0/food_101_resnet50.pth'
+
+if not os.path.exists(MODEL_PATH):
+    print(f"Model file not found. Downloading from {MODEL_URL}...")
+    try:
+        import requests
+        response = requests.get(MODEL_URL, stream=True)
+        response.raise_for_status()
+        total_size = int(response.headers.get('content-length', 0))
+        
+        with open(MODEL_PATH, 'wb') as f:
+            downloaded = 0
+            for chunk in response.iter_content(chunk_size=8192):
+                if chunk:
+                    f.write(chunk)
+                    downloaded += len(chunk)
+                    if total_size > 0:
+                        percent = (downloaded / total_size) * 100
+                        print(f"\rDownloading model: {percent:.1f}% ({downloaded}/{total_size} bytes)", end='')
+        print(f"\nModel downloaded successfully!")
+    except Exception as e:
+        print(f"ERROR: Failed to download model: {e}")
+        print("Please ensure the model file is uploaded to GitHub Releases at v1.0")
+
 # Warm model on startup (optional lazy load if you prefer)
 _warm = os.getenv("WARM_MODEL", "true").lower() in {"1", "true", "yes"}
 if _warm:
