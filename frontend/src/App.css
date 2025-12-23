@@ -1,0 +1,93 @@
+#root {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  text-align: center;
+}
+
+.app-header {
+  background: transparent;
+  color: white;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  margin-bottom: clamp(1rem, 4vw, 2rem);
+  border: none;
+  box-shadow: none;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+  font-weight: 600;
+  background: -webkit-linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1.2;
+}
+
+.app-header p {
+  margin: 0.5rem 0 0;
+  font-size: clamp(0.95rem, 2vw, 1.1rem);
+  color: var(--text-color);
+  opacity: 0.8;
+}
+
+.app-footer {
+  margin-top: clamp(1.5rem, 4vw, 2rem);
+  padding-top: clamp(0.75rem, 2vw, 1rem);
+  font-size: clamp(0.8rem, 1.5vw, 0.9rem);
+  color: #888;
+  border-top: 1px solid var(--border-color);
+}
+
+/* ========== RESPONSIVE BREAKPOINTS ========== */
+
+/* Mobile Small (< 480px) */
+@media (max-width: 480px) {
+  #root {
+    padding: 1rem 0.75rem;
+  }
+
+  .app-header {
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .app-header h1 {
+    font-size: 1.5rem;
+  }
+
+  .app-header p {
+    font-size: 0.9rem;
+  }
+}
+
+/* Mobile (480px - 640px) */
+@media (min-width: 481px) and (max-width: 640px) {
+  #root {
+    padding: 1.25rem 1rem;
+  }
+}
+
+/* Tablet (641px - 1024px) */
+@media (min-width: 641px) and (max-width: 1024px) {
+  #root {
+    padding: 1.5rem;
+  }
+
+  .app-header h1 {
+    font-size: 2.25rem;
+  }
+}
+
+/* Desktop (> 1024px) */
+@media (min-width: 1025px) {
+  #root {
+    padding: 2rem;
+  }
+
+  .app-header h1 {
+    font-size: 3rem;
+  }
+}
